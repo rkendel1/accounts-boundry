@@ -1,0 +1,6 @@
+# Caddy site for accounts.boundry.company. NOT applied by the deploy: add it to the shared Caddy configuration,
+# `caddy validate`, then reload. Record: A accounts.boundry.company -> this host.
+accounts.boundry.company {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:21013
+}

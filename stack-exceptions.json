@@ -1,0 +1,13 @@
+{
+  "exceptions": [
+    {
+      "id": "consumer-navigation-pages",
+      "rule": "local-navigation",
+      "path": "**/*.html",
+      "reason": "The Shell is the frame of the developer and business consoles. This is a consumer site and must not look like one: seven plain links beside the page, no context switcher, search or account slots.",
+      "retiredBy": "a consumer frame in @stack-ui/core"
+    },
+    { "id": "consumer-navigation-css", "rule": "local-navigation", "path": "**/app.css", "reason": "As above.", "retiredBy": "a consumer frame in @stack-ui/core" },
+    { "id": "consumer-navigation-source", "rule": "local-navigation", "path": "**/view.ts", "reason": "As above.", "retiredBy": "a consumer frame in @stack-ui/core" }
+  ]
+}

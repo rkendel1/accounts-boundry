@@ -1,0 +1,14 @@
+{
+  "host": "root@95.217.199.123",
+  "services": {
+    "accounts": {
+      "image": "boundry-accounts",
+      "imageVar": "BOUNDRY_ACCOUNTS_IMAGE",
+      "dir": "/opt/boundry/accounts",
+      "compose": "compose.yml",
+      "context": ".",
+      "dockerfile": "Dockerfile",
+      "health": "https://accounts.boundry.company/ready"
+    }
+  }
+}

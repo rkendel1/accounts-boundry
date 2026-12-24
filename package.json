@@ -1,0 +1,26 @@
+{
+  "name": "boundry-accounts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Boundry Accounts: the account, application and legal center for people who use Boundry consumer apps.",
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "start": "node src/main.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-concurrency=2 'test/*.test.ts'",
+    "conformance": "node scripts/conformance.ts",
+    "validate": "node src/cli.ts validate",
+    "legal:lock": "node src/cli.ts legal-lock",
+    "deploy:hetzner": "npx --yes @appport/hetzner-deploy@0.2.0"
+  },
+  "dependencies": {
+    "@feltdb/core": "0.27.0",
+    "@stack-ui/core": "0.13.0",
+    "@stack-ui/tokens": "0.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.0.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "color-anything",
+  "name": "Color Anything",
+  "description": "A calm color-by-number for iPhone and the web. Turn any picture into a page to color.",
+  "icon": "color-anything.svg",
+  "identity": "separate",
+  "identity_note": "You can color without an account. Playing with a friend uses a separate Color Anything account, made and deleted inside the app.",
+  "links": {
+    "launch": "https://color-by-number.fly.dev/",
+    "manage_data": "https://color-by-number.fly.dev/"
+  },
+  "external_policies": [
+    { "title": "StackLive privacy policy", "url": "https://www.stacklive.dev/privacy" },
+    { "title": "StackLive terms of service", "url": "https://www.stacklive.dev/terms" }
+  ]
+}

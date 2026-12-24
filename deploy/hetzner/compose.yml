@@ -1,0 +1,65 @@
+# Boundry Accounts and the AuthBoundry that holds consumer identities. The authority here is a deployment of its own: it shares
+# nothing with the one AppBoundry's business users sign in to, and it is reachable only from the accounts container.
+# Settings: ./.env (see .env.example). Secrets: /etc/boundry/secrets/accounts.env and accounts-authority.env (root, 0600).
+name: accounts
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 30s
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m"]
+  mem_limit: 512m
+  memswap_limit: 512m
+  pids_limit: 256
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+  labels: { com.boundry.owner: boundry }
+services:
+  accounts:
+    <<: *hardened
+    image: ${BOUNDRY_ACCOUNTS_IMAGE:?set the immutable image tag}
+    container_name: boundry-accounts
+    depends_on:
+      authority: { condition: service_healthy }
+    environment:
+      ACCOUNTS_PUBLIC_URL: ${BOUNDRY_ACCOUNTS_PUBLIC_URL:-https://accounts.boundry.company}
+      ACCOUNTS_SUPPORT_EMAIL: ${BOUNDRY_ACCOUNTS_SUPPORT_EMAIL:?the address people write to for help}
+      ACCOUNTS_PRIVACY_EMAIL: ${BOUNDRY_ACCOUNTS_PRIVACY_EMAIL:?the address people write to about their data}
+      ACCOUNTS_TRUST_PROXY: "1"
+      AUTHBOUNDRY_URL: http://authority:8000
+      AUTHBOUNDRY_TENANT: consumers
+    env_file: ${BOUNDRY_ETC:-/etc/boundry}/secrets/accounts.env
+    volumes: ["accounts_data:/data"]
+    ports: ["127.0.0.1:${BOUNDRY_PORT_ACCOUNTS:-21013}:8080"]
+    networks: [accounts, boundry]
+  authority:
+    <<: *hardened
+    image: ${BOUNDRY_ACCOUNTS_AUTHORITY_IMAGE:?an AuthBoundry image that registers the accounts application}
+    container_name: boundry-accounts-authority
+    environment:
+      BINDADDR: 0.0.0.0:8000
+      PORT: "8000"
+      SESSION_TTL_SECONDS: "2592000"
+      FELTDB_DEPLOYMENT: local
+      FELTDB_PATH: /data/authboundry
+      AUTHBOUNDRY_TENANTS: consumers
+      AUTHBOUNDRY_ACCOUNTS_ORIGIN: ${BOUNDRY_ACCOUNTS_PUBLIC_URL:-https://accounts.boundry.company}
+      MAILPORT_URL: ${BOUNDRY_ACCOUNTS_MAILPORT_URL:?without mail nobody can confirm an address or reset a password}
+    env_file: ${BOUNDRY_ETC:-/etc/boundry}/secrets/accounts-authority.env
+    volumes: ["authority_data:/data"]
+    # No ports, and not on the shared "boundry" network, where other services could reach its control plane.
+    networks: [accounts]
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, "http://127.0.0.1:8000/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 20s
+volumes:
+  accounts_data:
+  authority_data:
+networks:
+  # Not internal: the accounts container calls applications, and the authority calls MailPort.
+  accounts: {}
+  boundry: { external: true }

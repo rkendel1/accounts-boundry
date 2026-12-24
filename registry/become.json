@@ -1,0 +1,12 @@
+{
+  "id": "become",
+  "name": "BECOME",
+  "description": "An iPhone app for writing a script about who you are practicing being, recording it in your own voice, and listening to it.",
+  "icon": "become.png",
+  "identity": "separate",
+  "identity_note": "BECOME does not use Boundry accounts, on purpose: your words and recordings stay on your iPhone. You delete them in the app under Settings.",
+  "links": {
+    "launch": "https://become-chi.vercel.app/",
+    "support": "https://become-chi.vercel.app/support.html"
+  }
+}
