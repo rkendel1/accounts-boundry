@@ -88,7 +88,7 @@ ${registry.all().map((app) => section(app.name, appDocuments(app, legal, registr
 function appDocuments(app: Application, legal: Legal, registry: Registry) {
   const own = legal.supplements(app.id);
   return html`${own.length ? html`<ul class="accounts-list accounts-list--plain">${own.map((d) => documentRow(d, legal, registry))}</ul>` : null}
-${app.external_policies?.length ? html`<p>${app.name} publishes these on another site:</p><ul>${app.external_policies.map((p) => html`<li>${away(p.url, p.title)}</li>`)}</ul>` : null}
+${app.external_policies?.length ? html`<p>${app.name} has no terms of its own here. These, on another site, are from the company behind it:</p><ul>${app.external_policies.map((p) => html`<li>${away(p.url, p.title)}</li>`)}</ul>` : null}
 ${!own.length && !app.external_policies?.length ? html`<p>${app.name} has no terms of its own.</p>` : null}`;
 }
 export const legalForApp = (app: Application, legal: Legal, registry: Registry, who: Who) => page({ title: `${app.name}: terms and policies`, at: "/legal/accepted", signedIn: who, wide: true }, html`<h1>${app.name}: terms and policies</h1>

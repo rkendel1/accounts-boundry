@@ -59,7 +59,7 @@ export function page(options: PageOptions, body: Html): Reply {
 <a class="accounts-brand" href="${who ? "/overview" : "/"}">${mark()}<span>Boundry <span class="accounts-brand__what">Accounts</span></span></a>
 ${who
     ? html`<form method="post" action="/signout" class="accounts-header__end"><span class="accounts-who">${who.name || who.email}</span>${submit("Sign out", "secondary")}</form>`
-    : options.at === "auth" ? null : html`<div class="accounts-header__end"><a href="/signin">Sign in</a><a class="stack-button stack-button--primary accounts-action accounts-wide-only" href="/signup">Create account</a></div>`}
+    : options.at === "auth" ? null : html`<div class="accounts-header__end"><a href="/signin">Sign in</a></div>`}
 </div></header>
 <div data-stack-shell class="accounts-frame${who ? " accounts-frame--signed-in" : ""}${options.wide ? " accounts-frame--wide" : ""}">
 ${who ? html`<nav class="accounts-nav" aria-label="Your account"><ul>${NAV.map(([href, label]) => html`<li><a href="${href}"${options.at === href ? raw(' aria-current="page"') : null}>${label}</a></li>`)}</ul></nav>` : null}

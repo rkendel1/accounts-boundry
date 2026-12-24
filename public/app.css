@@ -102,5 +102,4 @@ main:focus { outline: none; }
   .accounts-nav a { white-space: nowrap; }
   .accounts-card, .accounts-section { padding: var(--stack-space-4); }
   .accounts-header .accounts-who { display: none; }
-  .accounts-header .accounts-wide-only { display: none; }
 }
